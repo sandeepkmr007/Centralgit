@@ -2,9 +2,15 @@ import { type Locator, type Page } from '@playwright/test';
 
 export class InventoryPage {
   readonly productsTitle: Locator;
+  readonly productNames: Locator;
 
   constructor(private readonly page: Page) {
     this.productsTitle = page.getByText('Products', { exact: true });
+    this.productNames = page.locator('.inventory_item_name');
+  }
+
+  async sortByPriceAscending() {
+    await this.page.getByRole('combobox', { name: 'Sort products' }).selectOption('lohi');
   }
 
   async addProductToCart(name: string) {
