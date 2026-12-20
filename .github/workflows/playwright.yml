@@ -9,7 +9,9 @@ on:
     branches: [main, master]
 
   schedule:
-    - cron: '50 12 * * *'
+    - cron: '30 3 * * 1-5'
+    - cron: '30 6 * * 1-5'
+    - cron: '30 10 * * 1-5'
 
   workflow_dispatch:
 jobs:
